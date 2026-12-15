@@ -1,0 +1,8 @@
+{
+  "captured_at": "2026-12-15",
+  "url": "https://jobs.workable.com/api/v1/jobs?query=accountant&location=Spain&pageToken=PAGE-ONE-NEXT-TOKEN",
+  "status": 200,
+  "surface": "laptop",
+  "provenance": "unrecorded",
+  "note": "pageToken stands for fixture/list.html's nextPageToken (an opaque search cursor), shortened so a secret scanner does not read it as a key"
+}
