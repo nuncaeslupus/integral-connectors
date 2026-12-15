@@ -1,0 +1,29 @@
+# Who maintains this connector, where it points, and when it was last known to
+# work. `connector.yaml` says what to fetch; this says whether anyone is still
+# looking after it.
+site: jobs.workable.com
+country: ES
+language: es
+maintainer: "@nuncaeslupus"
+last_verified: "2026-12-15"
+
+# Checked on the day above: https://jobs.workable.com/robots.txt is one
+# `User-agent: *` group that disallows the HTML search with a query
+# (`/search*?*`), `/search`, `/profile*` and one login page, says nothing of
+# `/api/`, and declares `Content-Signal: search=yes, ai-input=yes, ai-train=no`.
+policy:
+  listings: public
+  robots_txt: respected
+  authentication: none
+
+# Sampled for this purpose: a search for "accountant" in Spain, a query chosen
+# to be unrelated to any search a candidate was running — never an advert a
+# candidate was reading. Excerpted: two postings in `fixture/list.html` (the
+# first page, with its real `nextPageToken`) and one in `probe/list.html` (the
+# second page, read with that token); every long text field is cut to its first
+# 200 characters (company descriptions to 120) with the cut marked in the text.
+fixture:
+  provenance: sampled
+  recorded: "2026-12-15"
+  bodies: excerpted
+  client_ip: redacted

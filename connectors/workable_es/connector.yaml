@@ -1,0 +1,41 @@
+# Workable's public job search (jobs.workable.com) — every employer that
+# publishes on Workable, searched by the candidate's terms, filtered to Spain.
+# Not the per-employer widget `workable_en` reads: one search, all employers.
+#
+# Host: jobs.workable.com. Its robots.txt (checked 2026-12-15) is one
+# `User-agent: *` group with `Content-Signal: search=yes, ai-input=yes,
+# ai-train=no`. It disallows `/search*?*` — the HTML search page with a query —
+# and does not name `/api/`. Negative control with integral.robots:
+# `/search?query=python` → False, `/api/v1/jobs?query=python&location=Spain`
+# (with and without `pageToken`) → True.
+#
+# The API answers 20 adverts a page, each one whole (description, requirements,
+# benefits, employment type, locations, dates, company), plus `nextPageToken`
+# for the next page — hence `pagination.mode: next_token`.
+site: workable
+locale: es
+version: "1.0.0"
+last_verified: "2026-12-15"
+auth: none
+
+list:
+  url_pattern: "https://jobs.workable.com/api/v1/jobs?query={query}&location=Spain"
+  pagination:
+    mode: next_token
+    param: pageToken
+    token_path: nextPageToken
+    max_pages: 5
+  from_json:
+    items: jobs
+    fields:
+      detail_url: url
+      source_ref: id
+      title: title
+      company: company.title
+      location_raw: locations.0
+      # Raw HTML (`<p>…`). Requirements and benefits sit in their own keys
+      # (`requirementsSection`, `benefitsSection`) and a field reads one path,
+      # so they are not in `text` yet.
+      text:
+        path: description
+        take: html_text

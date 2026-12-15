@@ -14,6 +14,21 @@
         "fixture/list.html",
         "meta.yaml"
       ]
+    },
+    {
+      "package": "workable_es",
+      "site": "jobs.workable.com",
+      "country": "ES",
+      "language": "es",
+      "contributor": "@nuncaeslupus",
+      "last_verified": "2026-12-15",
+      "files": [
+        "connector.yaml",
+        "fixture/list.html",
+        "meta.yaml",
+        "probe/captured.json",
+        "probe/list.html"
+      ]
     }
   ]
 }

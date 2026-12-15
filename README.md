@@ -32,7 +32,7 @@ uv run python -m integral.connector_contract --connectors ../integral-connectors
 ```
 
 ```
-{"connector_contract_violations": 0, "packages_checked": 1, "evidence_writes_for_a_foreign_library": 0, "address_key_sites_outside_every_block": {}, "violations": []}
+{"connector_contract_violations": 0, "packages_checked": 2, "evidence_writes_for_a_foreign_library": 0, "address_key_sites_outside_every_block": {}, "violations": []}
 ```
 
 ## Example
@@ -133,6 +133,7 @@ clone, so every fixture must be:
 | Package | Site | Country | Language |
 |---|---|---|---|
 | `trabajos_es` | trabajos.com | ES | es |
+| `workable_es` | jobs.workable.com | ES | es |
 
 Each package's `last_verified` date is in [`manifest.json`](manifest.json).
 
