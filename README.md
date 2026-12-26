@@ -1,12 +1,12 @@
 # integral-connectors
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**Job-board connectors for [integral-job-search](https://github.com/nuncaeslupus/integral-job-search): one small data package per board, saying how to read its listings.**
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/nuncaeslupus/integral-connectors/main/docs/hero.png" width="100%" alt="integral-connectors: a connector package of connector.yaml, meta.yaml and recorded fixture pages; a connector.yaml excerpt mapping CSS selectors to fields; the fields it yields flowing into integral-job-search; and the guarantees: no code, robots.txt checked, sampled fixtures, offline checks, generated manifest">
 </p>
 
-**Job-board connectors for [integral-job-search](https://github.com/nuncaeslupus/integral-job-search): one small data package per board, saying how to read its listings.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A connector is a few files and no code: which URL to fetch, which element holds
 which field, who maintains it, and recorded pages to check it against offline.
